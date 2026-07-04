@@ -1,0 +1,1 @@
+{"version":3,"file":"requestCache.d.ts","sourceRoot":"","sources":["../src/requestCache.ts"],"names":[],"mappings":"AAKA,MAAM,MAAM,mBAAmB,GAAG;IAChC,GAAG,CAAC,EAAE,MAAM,CAAC;IACb,MAAM,CAAC,EAAE,OAAO,CAAC;CAClB,CAAC;AAEF,wBAAgB,eAAe;eACL,CAAC,OAAO,MAAM,UAAU,MAAM,OAAO,CAAC,CAAC,CAAC,YAAW,mBAAmB;;EAoB/F"}

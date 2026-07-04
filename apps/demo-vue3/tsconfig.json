@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist-ts",
+    "types": ["vite/client"],
+    "paths": {
+      "@enterprise-hooks/core": ["../../packages/core/dist"],
+      "@enterprise-hooks/request": ["../../packages/request/dist"],
+      "@enterprise-hooks/cache": ["../../packages/cache/dist"],
+      "@enterprise-hooks/permission": ["../../packages/permission/dist"],
+      "@enterprise-hooks/guide": ["../../packages/guide/dist"],
+      "@enterprise-hooks/state": ["../../packages/state/dist"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"]
+}

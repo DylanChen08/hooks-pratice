@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "paths": {
+      "@enterprise-hooks/core": ["../core/dist"],
+      "@enterprise-hooks/cache": ["../cache/dist"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
