@@ -81,15 +81,13 @@ async function requestWithCache(options: RequestOptions): Promise<UserResponse> 
   const key = createStableKey(options);
   const cached = cacheMap.get(key);
 
-  console.groupCollapsed(`requestWithCache: ${key}`);
-  console.log("1. stable key:", key);
-  console.log("cacheMap before:", cacheMap);
-  console.log("pendingMap before:", pendingMap);
-
   if (cached && Date.now() < cached.expiresAt) {
+    console.groupCollapsed(`cacheMap hit: ${key}`);
     stats.cacheHitCount += 1;
     addLog("cache", `命中 cacheMap，直接返回缓存: ${key}`);
-    console.log("2. cacheMap hit:", cached);
+    console.log("stable key:", key);
+    console.log("cacheMap hit:", cached);
+    console.log("cacheMap:", cacheMap);
     console.groupEnd();
     return cached.value;
   }
@@ -97,13 +95,20 @@ async function requestWithCache(options: RequestOptions): Promise<UserResponse> 
   if (pendingMap.has(key)) {
     stats.pendingReuseCount += 1;
     if (stats.pendingReuseCount <= 5) {
+      console.groupCollapsed(`pendingMap reuse #${stats.pendingReuseCount}: ${key}`);
       addLog("pending", `复用 pendingMap 里的 Promise: ${key}`);
+      console.log("stable key:", key);
+      console.log("pendingMap hit, reuse Promise");
+      console.log("pendingMap:", pendingMap);
+      console.groupEnd();
     }
-    console.log("3. pendingMap hit, reuse Promise");
-    console.groupEnd();
     return pendingMap.get(key)!;
   }
 
+  console.groupCollapsed(`new request: ${key}`);
+  console.log("1. stable key:", key);
+  console.log("cacheMap before:", cacheMap);
+  console.log("pendingMap before:", pendingMap);
   addLog("request", `cacheMap / pendingMap 都没有，新建请求: ${key}`);
 
   const task = fakeHttpRequest(options)
